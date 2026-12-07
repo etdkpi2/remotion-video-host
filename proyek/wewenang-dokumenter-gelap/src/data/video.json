@@ -1,0 +1,168 @@
+{
+ "judul": "Ketika Kita Punya Wewenang atas Orang Lain",
+ "voFile": "vo.mp3",
+ "voDuration": 71.706,
+ "istilahAsing": [
+  "leader"
+ ],
+ "scenes": [
+  {
+   "id": 1,
+   "kind": "cut"
+  },
+  {
+   "id": 2,
+   "kind": "fade"
+  },
+  {
+   "id": 3,
+   "kind": "iris"
+  },
+  {
+   "id": 4,
+   "kind": "cut"
+  },
+  {
+   "id": 5,
+   "kind": "push"
+  },
+  {
+   "id": 6,
+   "kind": "fade"
+  },
+  {
+   "id": 7,
+   "kind": "cut"
+  },
+  {
+   "id": 8,
+   "kind": "push"
+  },
+  {
+   "id": 9,
+   "kind": "fade"
+  }
+ ],
+ "cues": [
+  {
+   "scene": 1,
+   "from": 0.2,
+   "to": 2.57,
+   "text": "Kita boleh marah, tapi jangan sampai"
+  },
+  {
+   "scene": 1,
+   "from": 3.23,
+   "to": 7.43,
+   "text": "emosi yang berlebihan malah bikin keputusan kita malah jadi berantakan."
+  },
+  {
+   "scene": 2,
+   "from": 8.2,
+   "to": 10.17,
+   "text": "Nah, sekarang kita lihat hal lain"
+  },
+  {
+   "scene": 2,
+   "from": 10.3,
+   "to": 13.67,
+   "text": "yang juga perlu kita perhatiin waktu kita mimpin tim."
+  },
+  {
+   "scene": 3,
+   "from": 14.43,
+   "to": 18.27,
+   "text": "Sebagai leader, kita memang punya wewenang buat ambil keputusan."
+  },
+  {
+   "scene": 3,
+   "from": 18.77,
+   "to": 21.7,
+   "text": "Dan itu memang bagian dari tanggung jawab kita."
+  },
+  {
+   "scene": 4,
+   "from": 22.33,
+   "to": 27.0,
+   "text": "Tapi, punya wewenang bukan berarti kita bisa pakai semau kita ya."
+  },
+  {
+   "scene": 4,
+   "from": 27.6,
+   "to": 31.23,
+   "text": "Apalagi kalau keputusan kita langsung berdampak ke orang lain."
+  },
+  {
+   "scene": 5,
+   "from": 32.0,
+   "to": 36.83,
+   "text": "Jadi, sebelum ambil keputusan, apa yang perlu kita perhatiin?"
+  },
+  {
+   "scene": 6,
+   "from": 38.4,
+   "to": 39.83,
+   "text": "Coba lihat situasi ini."
+  },
+  {
+   "scene": 6,
+   "from": 41.03,
+   "to": 44.87,
+   "text": "Bayangkan kalau besok satu anggota tim mendadak nggak bisa masuk"
+  },
+  {
+   "scene": 6,
+   "from": 45.23,
+   "to": 46.03,
+   "text": "karena sakit."
+  },
+  {
+   "scene": 7,
+   "from": 46.37,
+   "to": 47.7,
+   "text": "Tim jadi kurang orang."
+  },
+  {
+   "scene": 7,
+   "from": 48.7,
+   "to": 50.67,
+   "text": "Sedangkan kerjaan tetap harus jalan."
+  },
+  {
+   "scene": 7,
+   "from": 51.47,
+   "to": 54.87,
+   "text": "Di jadwal, Andi juga udah punya rencana cuti besok."
+  },
+  {
+   "scene": 8,
+   "from": 55.5,
+   "to": 57.8,
+   "text": "Kalau kita ada di posisi leader ini,"
+  },
+  {
+   "scene": 8,
+   "from": 58.3,
+   "to": 60.1,
+   "text": "apa yang bakal teman-teman lakuin?"
+  },
+  {
+   "scene": 8,
+   "from": 61.33,
+   "to": 65.17,
+   "text": "Coba pikirin keputusan apa yang bakal teman-teman ambil."
+  },
+  {
+   "scene": 9,
+   "from": 66.6,
+   "to": 68.27,
+   "text": "Untuk membantu teman-teman,"
+  },
+  {
+   "scene": 9,
+   "from": 68.63,
+   "to": 71.07,
+   "text": "yuk kita ambil waktu sejenak buat main game."
+  }
+ ]
+}

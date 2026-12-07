@@ -1,0 +1,146 @@
+[
+ {
+  "at": 0.05,
+  "file": "04_short_whoosh.wav",
+  "volume": 0.28
+ },
+ {
+  "at": 3.1,
+  "file": "25_rm_click.wav",
+  "volume": 0.34
+ },
+ {
+  "at": 6.6,
+  "file": "23_paper_slide.wav",
+  "volume": 0.29
+ },
+ {
+  "at": 7.6,
+  "file": "07_fade_in.wav",
+  "volume": 0.3,
+  "durasi": 1.2
+ },
+ {
+  "at": 10.1,
+  "file": "15_typing.wav",
+  "volume": 0.5,
+  "durasi": 1.2
+ },
+ {
+  "at": 12.1,
+  "file": "15_typing.wav",
+  "volume": 0.5,
+  "durasi": 1.3
+ },
+ {
+  "at": 13.7,
+  "file": "27_transition.wav",
+  "volume": 0.4,
+  "durasi": 1.2
+ },
+ {
+  "at": 16.3,
+  "file": "04_short_whoosh.wav",
+  "volume": 0.28
+ },
+ {
+  "at": 19.1,
+  "file": "06_enter.wav",
+  "volume": 0.35
+ },
+ {
+  "at": 25.8,
+  "file": "25_rm_click.wav",
+  "volume": 0.34
+ },
+ {
+  "at": 27.4,
+  "file": "26_rm_whoosh.wav",
+  "volume": 0.24
+ },
+ {
+  "at": 29.6,
+  "file": "09_whoosh_fast.wav",
+  "volume": 0.2
+ },
+ {
+  "at": 31.6,
+  "file": "05_slide.wav",
+  "volume": 0.4
+ },
+ {
+  "at": 35.2,
+  "file": "02_click.wav",
+  "volume": 0.17
+ },
+ {
+  "at": 37.9,
+  "file": "07_fade_in.wav",
+  "volume": 0.25,
+  "durasi": 1.0
+ },
+ {
+  "at": 39.0,
+  "file": "15_typing.wav",
+  "volume": 0.5,
+  "durasi": 0.9
+ },
+ {
+  "at": 41.75,
+  "file": "23_paper_slide.wav",
+  "volume": 0.29
+ },
+ {
+  "at": 43.6,
+  "file": "13_wrong_answer.wav",
+  "volume": 0.22
+ },
+ {
+  "at": 46.35,
+  "file": "25_rm_click.wav",
+  "volume": 0.34
+ },
+ {
+  "at": 48.55,
+  "file": "10_loading.wav",
+  "volume": 0.22,
+  "durasi": 1.5
+ },
+ {
+  "at": 52.65,
+  "file": "11_ting.wav",
+  "volume": 0.25
+ },
+ {
+  "at": 55.1,
+  "file": "05_slide.wav",
+  "volume": 0.4
+ },
+ {
+  "at": 58.4,
+  "file": "02_click.wav",
+  "volume": 0.17
+ },
+ {
+  "at": 61.1,
+  "file": "26_rm_whoosh.wav",
+  "volume": 0.24
+ },
+ {
+  "at": 62.6,
+  "file": "15_typing.wav",
+  "volume": 0.5,
+  "durasi": 0.9
+ },
+ {
+  "at": 66.0,
+  "file": "07_fade_in.wav",
+  "volume": 0.25,
+  "durasi": 1.0
+ },
+ {
+  "at": 68.55,
+  "file": "12_pop.wav",
+  "volume": 0.24
+ }
+]

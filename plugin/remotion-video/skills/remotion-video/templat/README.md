@@ -1,0 +1,91 @@
+# Templat proyek Remotion (kode dasar)
+
+Sudah teruji: `tsc` bersih; subtitle, logo, Karakter (goyang dan hadap), KarakterVektor (6 pose, 4 rambut, 4 pakaian termasuk seragam toko dan kantor, bicara, hadap), LatarKantor (10 varian), Objek, KartuFoto, dan Balon dicek lewat gambar diam. Salin SELURUH isi folder ini (kecuali file ini) ke proyek baru, lalu ganti hanya bagian yang boleh diganti. Remotion 4.0.545, React 19, TypeScript 5.9, 1920x1080, 60 fps.
+
+## Boleh / harus diganti per video
+- `src/data/video.json`: data video. WAJIB diisi dari hasil `scripts/buat_srt.py` (skema di bawah). SRT tidak diminta dari pengguna.
+- `src/data/sfx.json`: daftar efek suara, hanya bila pengguna memilih SFX. Bila tidak, biarkan `[]`.
+- `src/theme.ts`: isi `C` dengan palet gaya terpilih (kunci `bg`, `bg2`, `accent`, `white` harus tetap ada; `accent` dipakai iris wipe).
+- `src/fonts.ts`: ganti `FONT_JUDUL` sesuai font judul gaya. `FONT_SUB` (Poppins, tegak dan miring) JANGAN diganti.
+- `src/flags.ts`: `ENABLE_SFX` (true bila SFX dipilih). `ENABLE_LOGO` tetap true; `LOGO_FILE` diganti hanya bila pengguna mengirim logo sendiri. `ENABLE_OUTRO` tetap false.
+- `src/data/gambar.json`: diisi oleh `scripts/data_gambar.py` dari `public/gambar/` (isi contoh di templat harus diganti). Periksa `peran` dan `hadap`; bila dibetulkan tangan, beri `"tetap": true`.
+- `src/scenes/*`: tulis ulang semua scene (Scene1.tsx dst) dan `src/scenes/index.ts`. Scene contoh hanya penunjuk pola.
+- `src/components/*` tambahan (ikon, label, dekorasi) buatan sendiri.
+- `package.json`: boleh ganti `name`.
+
+## JANGAN diubah tanpa alasan kuat (bila terpaksa, catat di ringkasan)
+`timing.ts`, `sceneTime.tsx`, `subtitles.ts`, `script.ts`, `transitions.tsx`, `Video.tsx`, `Root.tsx`, `gambar.ts`, `anim.ts`, `components/Overlay.tsx`, `components/Karakter.tsx`, `components/Objek.tsx`, `components/KartuFoto.tsx`, `components/KarakterVektor.tsx`, `components/LatarKantor.tsx`, `components/Teks.tsx`, `components/Balon.tsx`, `components/miring.tsx`, `components/KotakEdit.tsx`, `components/infoDasar.tsx`, `components/Angka.tsx`, `components/Grafik.tsx`, `components/LabelPenunjuk.tsx`, `components/Bandingkan.tsx`, `components/Ceklis.tsx`, `components/Linimasa.tsx`, `components/BarisanIkon.tsx`, `scripts/srt-presisi.mjs`.
+
+## Skema `src/data/video.json`
+- `judul`: judul video.
+- `voFile`: `"vo.mp3"`; `voDuration`: durasi mp3 dalam detik (ukur dengan ffprobe).
+- `istilahAsing`: istilah asing yang dicetak miring di subtitle (huruf kecil, tanpa duplikat).
+- `scenes`: `[{ "id": 1, "kind": "cut" }, ...]` urut. `kind` = transisi MASUK ke scene itu: `fade`, `push`, `iris`, atau `cut` (`cut` = transisi dibuat sebagai animasi di dalam scene). Scene 1 selalu `cut`.
+- `cues`: hasil `buat_srt.py` (`<prefix>.json`): `{ "scene": 1, "from": detik, "to": detik, "text": "..." }`. Waktu dari penyelarasan script ke mp3; `text` = narasi script yang diucapkan, sudah dirapikan. Waktu tampil minimal 1,8 detik dijaga di `subtitles.ts`. Setiap scene wajib punya minimal satu cue. Pemetaan cue ke scene berdasarkan ISI teks.
+
+## Cara kerja waktu
+- Awal scene = cue pertama scene (scene 1 mulai di frame 0). Akhir scene terakhir = `voDuration` + 0,5 detik. Semua dihitung dari data.
+- Di dalam scene, `useT()` memberi `t` = detik sejak kata pertama scene. Semua momen animasi ditulis dalam `t`.
+- Transisi `fade`, `push`, `iris` memakai TransitionSeries (30 frame, overlap). Scene `cut` mendapat pemanasan secukupnya.
+
+## Bisa diedit di Studio
+Semua komponen di bawah dibuat dengan `Interactive.create` (Remotion 4.0.545): setiap elemen muncul sebagai baris sendiri di timeline Studio, bisa dipilih dan diubah (teks, x, y, ukuran, waktu, warna, serta Offset/Scale/Rotation) tanpa elemen lain ikut bergerak, dan Studio menyimpan perubahannya ke file scene. Syarat: elemen ditulis terpisah di scene, diberi `name`, dan nilainya literal. Pembungkus kotak seleksi ada di `components/KotakEdit.tsx`.
+
+- `<Teks name teks x y lebar ukuran warna tebal font rata miring latar radius padding bayangan garisKiri garisBawah putar masuk keluar animasi melayang />`: SEMUA teks di layar. `x, y` = pojok kiri atas. `animasi`: `pudar`, `geser`, `pop`, `ketik`. Pita: `latar` + `putar={-3}`; kartu: `latar="#fff"` + `garisKiri` + `bayangan`; judul: `garisBawah`. Istilah asing ditulis `*kata*` agar miring.
+- `<Balon name teks x y jenis sisi lebar ukuran warna latar garis masuk keluar />`: balon ucapan (`jenis="ucapan"`) atau balon pikiran (`"pikiran"`) yang menempel ke tokoh. `x, y` = ujung ekor, letakkan tepat di atas kepala tokoh. `sisi`: `kanan`, `kiri`, `tengah` (letak badan balon). Isi singkat (maks 8 kata).
+
+## Lapisan informatif (angka, grafik, label, perbandingan, langkah)
+Semua bisa diedit di Studio seperti `Teks` (posisi, ukuran, waktu, sebagian teks). Data berupa daftar (`data`, `butir`, `titik`, `poin`) ditulis langsung di scene. Warna default mengikuti `C.accent`; sesuaikan dengan palet gaya. Kapan memakai yang mana: `references/panduan-informatif.md`.
+- `<Angka name nilai dari awalan akhiran desimal keterangan x y ukuran warna warnaKeterangan lamaHitung latar masuk keluar />`: angka berhitung naik mulai `masuk`, format Indonesia (titik ribuan, koma desimal). `awalan="Rp "`, `akhiran="%"`.
+- `<Grafik name jenis data x y lebar tinggi judul satuan desimal warna warnaSorot latar warnaTeks selisih masuk keluar />`: `jenis` = `batang` | `donat` | `garis`. `data`: `[{label, nilai, sorot?, warna?}]`, maks 6. Kartu putih; batang selalu dari nol; donat menulis persen otomatis.
+- `<LabelPenunjuk name titik label teks subteks rata lebar warna latar warnaTeks ukuran masuk keluar />`: titik pada bagian benda (`titik`), garis siku, kotak label (`label` = pojok kiri atas, atau kanan atas bila `rata="kanan"`).
+- `<Bandingkan name jenis kiri kanan x y lebar tinggi warnaKiri warnaKanan ukuran masuk masukKanan keluar />`: `jenis` = `benarSalah` (silang dan centang) | `sebelumSesudah` (nomor dan panah). `kiri`/`kanan`: `{judul, poin: [maks 3]}`. Tinggi otomatis.
+- `<Ceklis name butir judul gaya x y lebar ukuran warna latar warnaTeks masuk keluar />`: `butir`: `[{teks, at}]`, maks 5; tiap butir menyala dan tercentang pada `at`. `gaya` = `centang` | `nomor`.
+- `<Linimasa name titik x y lebar ukuran warna warnaGaris warnaTeks masuk keluar />`: `titik`: `[{label, sub?, at}]`, maks 6; garis tumbuh ke tiap titik pada `at`, titik terbaru diberi aksen. `y` = tinggi garis.
+- `<BarisanIkon name jumlah sorot sorotDi ikon kolom ukuran x y warna warnaSorot keterangan selang masuk keluar />`: `ikon` = `orang` | `toko` | `keranjang` | `kotak` | `koin` | `jam`; maks 60 ikon; `sorot` ikon pertama berganti warna pada `sorotDi`. Tulis skala di `keterangan`.
+
+## Kamera dan video host
+- `<Kamera kunci={[{at, x, y, skala, putar, kabur}]}>...</Kamera>`: membungkus isi scene agar kamera bergerak (standar: kamera tidak statis). `x, y` = titik kanvas yang dituju (tengah 960, 540); `kabur` untuk pindah fokus. Tanpa `kunci`: dorongan pelan 1 → 1,04.
+- `<Host bingkai={[{at, x, y, skala, abu, potong}]} tutup={[detik]} />`: video host dari `public/host.mp4` (mode video host), warna asli, tanpa suara, sinkron dengan waktu komposisi. Skala minimum dihitung otomatis supaya tidak ada tepi kosong saat digeser. `lama` = lama peralihan (punch-in 0,35-0,45 dengan ease-out otomatis; kembali 0,6-0,8). `potong: true` = lompat seketika, jangan dipakai untuk punch-in. `tutup` = detik absolut lompatan gambar yang ditutup gelap singkat.
+
+## Komponen gambar pengguna (file di `public/gambar/`, data di `src/data/gambar.json`)
+- `<Karakter file x y tinggi mode masuk keluar hadap poses garis bayangan />`
+  - `x, y` = tengah kaki dan ujung sepatu (y <= 930). `tinggi` 560-820, dibatasi 1,2 x tinggi asli.
+  - `mode`: `[{at, mode: 'diam' | 'goyang' | 'hadap', target?: {x, y}}]`. Default goyang. Peralihan antar mode 1 detik.
+  - `hadap` dengan `target`: geser mendekat (maks 45 px), condong 2,5°, skala 1,03, dan berbalik arah otomatis (meredup 0,6 detik) bila objek di sisi lain.
+  - `hadap` (prop) = arah saat tidak dalam mode hadap; default arah bawaan gambar.
+  - `poses`: `[{at, file}]` untuk pose lain tokoh yang sama (potong langsung).
+- `<KarakterVektor x y tinggi rambut seragam warna pose mode hadap bicara masuk keluar garis seed />`: karakter flat buatan kode bila pengguna tidak mengirim gambar karakter. Pakaian `biasa` tidak butuh file gambar.
+  - `seragam`: `biasa` (bawaan), `toko` (seragam toko Indomaret), `blazer` (kantor formal), `sweater` (kantor kasual). Toko butuh `public/logo_indomaret_karakter.png` dan `public/pin_cinta_karakter.png`; blazer dan sweater butuh `public/pin_cinta_karakter.png` (salin dari `assets/karakter/`). Posisi pita, logo, dan pin terkunci di layar saat berbalik.
+  - `pose`: `[{at, pose: 'turun' | 'menunjuk' | 'melambai' | 'menjelaskan' | 'berpikir' | 'setuju'}]`, peralihan 0,8 detik.
+  - `mode` sama dengan Karakter. Mata berkedip sendiri; mulut bergerak mengikuti waktu subtitle (`bicara`, default true).
+  - `rambut`: `pendek` (bawaan), `panjang`, `cepol`, `kerudung` (HANYA bila diminta pengguna; karakter netral tanpa atribut agama atau identitas). `warna`: `{kulit, rambut, baju, celana, sepatu, aksen, tali}` (`aksen` = kerah; `tali` = tali kartu pengenal, bawaan biru #0D3B8C; baju jangan biru yang sama dengan tali).
+  - `posisiTanganVektor(x, y, tinggi, arah, pose)` memberi titik tangan (mis. untuk menaruh benda di tangan).
+- `<LatarKantor varian palet />`: latar perkantoran SVG 1920x1080 (10 varian, lihat `VARIAN_KANTOR`), diletakkan paling bawah di scene. Wajib untuk karakter `blazer` dan `sweater`.
+- `<Objek file x y lebar masuk keluar melayang sorot garis miring />`: PNG transparan benda/ikon. `x, y` = titik tengah. `sorot: [dari, sampai]` membesar 5% lalu kembali; jaga `sampai - dari` ≤ 1,5 detik. Ini satu-satunya cara menyorot objek (tidak ada lingkaran sorot atau panah).
+- `<KartuFoto file x y ukuran keterangan masuk keluar miring />`: JPG atau gambar berlatar. `ukuran`: `kecil` (480), `sedang` (760), `besar` (1100). Keterangan maks 8 kata, harus di atas y 940.
+- Aturan lengkap: `references/panduan-aset-gambar.md` dan `references/panduan-gerak.md`.
+
+## Penyelarasan subtitle dengan VO (WAJIB, di Codespace)
+`npm run srt` memasang whisper.cpp dan model `small` (sekali, unduhan ±500 MB), mentranskripsi `public/vo.mp3`, menggabungkan token menjadi kata dengan waktu DTW, lalu menyelaraskan kata-kata script ke waktu kata Whisper. Hasilnya menimpa `cues` di `src/data/video.json`, menulis `subtitle.srt`, dan mengisi `selaras` (ukuran vo.mp3, model, tanggal). Teks tetap dari script. Model lain: `WHISPER_MODEL=medium npm run srt`.
+- Cue dengan kecocokan < 80% dilaporkan sebagai PERLU DICEK beserta kata yang terdengar (juga di `laporan-subtitle.txt`). Koreksi `text` cue itu agar sama dengan ucapan VO (abaikan salah dengar Whisper yang jelas), lalu jalankan lagi.
+- `npm run dev` dan `npm run render` menjalankan `srt-presisi.mjs --pastikan` dulu (dilewati bila `selaras.voBytes` sama dengan ukuran vo.mp3).
+- Tanpa `selaras`, Studio menampilkan pita merah dan render `Main` ditolak. Claude TIDAK mengisi `selaras` sendiri. Gambar diam untuk pemeriksaan Claude: awali dengan `REMOTION_TANPA_SELARAS=1`.
+- Tanpa subtitle: `ENABLE_SUBTITLE = false` di `src/flags.ts`. Penyelarasan tetap wajib karena waktu scene dihitung dari cue.
+
+## SFX dan logo
+- SFX: `[{ "at": detik, "file": "12_pop.wav", "volume": 0.23, "durasi": 0.3 }]` (durasi opsional), file di `public/sfx/`. Lihat `references/sfx-peta.md`.
+- Logo: `public/<LOGO_FILE>` (PNG asli) tampil otomatis di kanan atas, tinggi 78 px.
+
+## Struktur zip hasil
+```
+package.json, tsconfig.json, README_PASANG.md, RINGKASAN_GAYA.md, .gitignore, subtitle.srt, scripts/srt-presisi.mjs
+public/  vo.mp3, Logo_Indomaret.png (atau logo pengguna), gambar/ (gambar pengguna yang dipakai), (sfx/ yang dipakai)
+src/     (semua file di templat ini, scene sudah diganti)
+```
+
+## Catatan uji
+- Bila font Google tidak bisa dimuat di ruang kerja (jaringan diblokir), saat membuat gambar diam pakai salinan proyek sementara dengan `fonts.ts` yang hanya mengekspor nama font sistem (`'Montserrat'`, `'Poppins'`). Jangan mengubah `fonts.ts` di zip.
+- Gambar uji: `REMOTION_TANPA_SELARAS=1 npx remotion still src/index.ts Main out/fN.png --frame=N --scale=0.5`. Jangan merender video.
+- Bila unduhan Chrome Headless Shell diblokir, pakai Chrome yang sudah ada: tambahkan `--browser-executable=/usr/bin/google-chrome` (atau jalur Chromium lain).
+- Pada skala 0,5 spasi subtitle tampak hilang karena pengecilan. Itu bukan kesalahan: periksa subtitle dengan potongan frame skala 1.
